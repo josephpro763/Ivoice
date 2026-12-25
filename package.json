@@ -14,8 +14,7 @@
   "scripts": {
     "start": "electron .",
     "test": "node test/dsp.test.js",
-    "dist": "electron-builder --win --publish never",
-    "release": "electron-builder --win --publish always"
+    "dist": "electron-builder --win --publish never"
   },
   "dependencies": {
     "electron-updater": "^6.3.9",
