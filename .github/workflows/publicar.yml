@@ -1,0 +1,31 @@
+name: Publicar Ivoice
+
+# Cada cambio en main crea una versión nueva (1.0.1, 1.0.2…) y la publica en
+# Releases. Las apps instaladas la detectan y se actualizan solas.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm version 1.0.${{ github.run_number }} --no-git-tag-version --allow-same-version
+      - run: npm run release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

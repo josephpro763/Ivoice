@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; media-src blob:; img-src 'self'">
+  <title>Ivoice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="banner" hidden>
+    <span id="bannerText"></span>
+    <button id="bannerNow" class="btn small">Reiniciar ahora</button>
+    <button id="bannerLater" class="btn small ghost">Más tarde</button>
+  </div>
+  <main>
+    <section id="studio">
+      <div class="mode" role="radiogroup" aria-label="Cómo suena la voz">
+        <button role="radio" data-ear="1">Como me oigo yo</button>
+        <button role="radio" data-ear="0">Como me oyen los demás</button>
+      </div>
+      <div id="stage">
+        <div id="time" role="timer">00:00</div>
+        <div id="status" aria-live="polite">Listo para grabar</div>
+        <canvas id="wave" aria-label="Onda de la grabación"></canvas>
+        <div id="meter" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="controls">
+        <button id="pause" class="btn" disabled>Pausar</button>
+        <button id="rec" aria-label="Grabar"><i></i></button>
+        <button id="play" class="btn" disabled>Escuchar</button>
+      </div>
+      <div class="controls">
+        <button id="download" class="btn main" disabled>Descargar MP3</button>
+      </div>
+      <div class="libhead">
+        <h2>Grabaciones</h2>
+        <button id="openFolder" class="link">Abrir carpeta</button>
+      </div>
+      <ul id="library"></ul>
+    </section>
+    <aside>
+      <nav id="tabs" role="tablist" aria-label="Configuraciones"></nav>
+      <div id="panel" role="tabpanel"></div>
+      <footer id="foot"></footer>
+    </aside>
+  </main>
+  <dialog id="calib">
+    <h2>Ajustar a mi oído</h2>
+    <p id="calText"></p>
+    <div class="calplay">
+      <button class="btn" id="calA">Oír A</button>
+      <button class="btn" id="calB">Oír B</button>
+    </div>
+    <p id="calQ">¿Cuál se parece más a tu voz como la oyes al hablar?</p>
+    <div class="calplay">
+      <button class="btn main" id="pickA">A</button>
+      <button class="btn" id="pickSame">Iguales</button>
+      <button class="btn main" id="pickB">B</button>
+    </div>
+    <button class="link" id="calCancel">Cancelar</button>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <audio id="audio"></audio>
+  <script src="../shared/dsp.js"></script>
+  <script src="../shared/schema.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

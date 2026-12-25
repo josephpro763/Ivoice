@@ -1,0 +1,45 @@
+{
+  "name": "ivoice",
+  "productName": "Ivoice",
+  "version": "1.0.0",
+  "description": "Grabadora de voz con modo \"como me oigo yo\"",
+  "author": "josephpro763",
+  "license": "MIT",
+  "private": true,
+  "main": "src/main.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/josephpro763/Ivoice.git"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/dsp.test.js",
+    "dist": "electron-builder --win --publish never",
+    "release": "electron-builder --win --publish always"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9",
+    "wasm-media-encoders": "^0.7.0"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.josephpro763.ivoice",
+    "productName": "Ivoice",
+    "files": ["src/**/*", "package.json"],
+    "win": { "target": "nsis", "icon": "build/icon.png" },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "Ivoice-Setup-${version}.${ext}"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "josephpro763",
+      "repo": "Ivoice",
+      "releaseType": "release"
+    }
+  }
+}
