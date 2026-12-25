@@ -71,11 +71,11 @@ app.whenReady().then(async () => {
     console.log('Original:', plain);
     assert(ear.ratio > plain.ratio + 4, 'el modo oído suena más grave que el original');
 
-    await js('$("play").click()'); await wait(600);
-    assert(await js('$("audio").currentTime > 0.2'), 'se escucha la toma');
+    const t0 = Date.now();
+    await js('$("play").click()'); await until('$("audio").currentTime > 0.2'); // falla si no llega a sonar
+    console.log('Empieza a sonar en', Date.now() - t0, 'ms');
     await js('$("play").click()');
-    await js(`playFile(${JSON.stringify(files[0])})`); await wait(500);
-    assert(await js('$("audio").currentTime > 0.1 && playingFile !== null'), 'se escucha un archivo guardado');
+    await js(`playFile(${JSON.stringify(files[0])})`); await until('$("audio").currentTime > 0.1 && playingFile !== null');
     await js('stopPlayback()');
 
     await js('$("calStart").click()'); await until('$("calib").open'); await shot('4-calibracion');
